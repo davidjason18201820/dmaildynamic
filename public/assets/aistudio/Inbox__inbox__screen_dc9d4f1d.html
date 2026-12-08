@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://assets.lovable.dev/chat-visuals/photos/ data:; form-action 'none'; base-uri 'none'" />
+<title>Inbox</title>
+<script src="https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js" integrity="sha384-v5YF9xS+gLRWdvrQ0u/WRbCkjSIH0NjHIPe8tBL1ZRrmI7PiSH6LLdzs0aAIMCuh" crossorigin="anonymous"></script>
+<script type="application/json" id="lovable-screen">{"screen_id":"inbox","screen_name":"Inbox","version":1,"target_device":"desktop","fidelity":"detailed","width":1280,"height":832,"summary":"Inbox in the graphite console look: the same left rail with Inbox lit, a dense 340px thread list with filter chips and J/K hints, a center conversation ending in a lime-edged \"Draft by Dmail\" composer, and a narrow right panel of contact facts with a pulsing Hot score.","html":"","design_id":"dmail","direction_id":"dark-console","direction_name":"dark-console","kit_failed":true,"set":{"id":"c_pln41k4y:agent#00000000000144#tcb:J522JZAR","intent":"Inbox and Campaigns in the dark console look","position":1}}</script>
+<style>html, body { margin: 0; padding: 0 } body { width: 1280px; min-height: 832px; margin: 0 auto }</style>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">@theme{--color-bg:#0b0c0e;--color-s1:#121316;--color-s2:#17191d;--color-line:#23262b;--color-fg:#e8e9eb;--color-mute:#8a8f98;--color-dim:#5b6068;--color-lime:#c6f432;--color-amber:#f2b33d;--font-sans:'Inter Tight',sans-serif;--font-mono:'JetBrains Mono',monospace;}</style>
+<style>:root{--bg:#0b0c0e;--radius:10px}body{background:var(--bg);font-family:'Inter Tight',sans-serif;color:#e8e9eb}.hl{box-shadow:inset 0 1px 0 #ffffff0d}.kbd{font-family:'JetBrains Mono';font-size:10px;padding:1px 5px;border-radius:4px;border:1px solid #2c2f35;background:#1b1d21;color:#8a8f98}@keyframes p{50%{opacity:.35}}.pulse{animation:p 1.6s infinite}</style>
+<div class="min-h-screen flex bg-bg text-fg text-[13px]">
+<aside data-kit-shell-part="header" class="w-[208px] shrink-0 border-r border-line flex flex-col px-3 py-4 bg-s1/40">
+<div data-kit-slot="brand" class="flex items-center gap-2 px-2 mb-6"><div class="w-6 h-6 rounded-md bg-lime grid place-items-center text-bg font-bold text-[13px]">D</div><span class="font-semibold tracking-tight">Dmail</span></div>
+<nav class="flex flex-col gap-0.5">
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Today</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md bg-s2 hl text-fg"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span><span data-kit-slot="title">Inbox</span><span class="ml-auto text-[11px] text-fg">12</span></a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Campaigns</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Audience</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Senders</a>
+</nav>
+<a class="mt-auto flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Settings</a>
+</aside>
+<section class="w-[340px] shrink-0 border-r border-line flex flex-col">
+<div class="h-14 px-4 flex items-center justify-between border-b border-line"><h1 class="text-[18px] font-semibold tracking-tight">5 buyers wrote back</h1><div class="flex gap-1 items-center text-dim text-[11px]"><span class="kbd">J</span><span class="kbd">K</span></div></div>
+<div class="px-4 py-3 flex flex-wrap gap-1.5 border-b border-line text-[12px]">
+<span class="px-2 h-6 flex items-center rounded-md bg-s2 border border-line hl text-fg">All <span class="ml-1.5 text-dim">12</span></span>
+<span class="px-2 h-6 flex items-center rounded-md text-mute hover:bg-s2">Interested <span class="ml-1.5 text-dim">5</span></span>
+<span class="px-2 h-6 flex items-center rounded-md text-mute hover:bg-s2">Meeting <span class="ml-1.5 text-dim">2</span></span>
+<span class="px-2 h-6 flex items-center rounded-md text-mute hover:bg-s2">Question <span class="ml-1.5 text-dim">3</span></span>
+<span class="px-2 h-6 flex items-center rounded-md text-mute hover:bg-s2">Not now <span class="ml-1.5 text-dim">2</span></span>
+</div>
+<div class="px-4 py-3 bg-s2 border-l-2 border-lime"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span><span class="font-semibold">Maya Ortiz</span><span class="text-dim text-[11px]">Northwind Labs</span><span class="ml-auto text-dim text-[11px] font-mono">12m</span></div><div class="mt-1.5 flex items-center gap-2 pl-3.5"><span class="text-[11px] px-1.5 py-0.5 rounded bg-lime/12 text-lime">Interested</span><span class="truncate">Can you send pricing for 20 seats?</span></div></div>
+<div class="px-4 py-3 border-t border-line hover:bg-s2"><div class="flex items-center gap-2 pl-3.5"><span class="font-medium">Tom Becker</span><span class="text-dim text-[11px]">Halcyon</span><span class="ml-auto text-dim text-[11px] font-mono">1h</span></div><div class="mt-1.5 flex items-center gap-2 pl-3.5"><span class="text-[11px] px-1.5 py-0.5 rounded bg-s2 border border-line">Meeting</span><span class="truncate text-mute">Thursday 2pm works</span></div></div>
+<div class="px-4 py-3 border-t border-line hover:bg-s2"><div class="flex items-center gap-2 pl-3.5"><span class="font-medium">Priya Nair</span><span class="text-dim text-[11px]">Fernhill</span><span class="ml-auto text-dim text-[11px] font-mono">3h</span></div><div class="mt-1.5 flex items-center gap-2 pl-3.5"><span class="text-[11px] px-1.5 py-0.5 rounded bg-s2 border border-line text-mute">Question</span><span class="truncate text-mute">Does this integrate with HubSpot?</span></div></div>
+<div class="px-4 py-3 border-t border-line hover:bg-s2"><div class="flex items-center gap-2 pl-3.5"><span class="font-medium">Leo Grant</span><span class="text-dim text-[11px]">Stackwise</span><span class="ml-auto text-dim text-[11px] font-mono">5h</span></div><div class="mt-1.5 flex items-center gap-2 pl-3.5"><span class="text-[11px] px-1.5 py-0.5 rounded bg-lime/12 text-lime">Interested</span><span class="truncate text-mute">Forwarding to our COO</span></div></div>
+<div class="px-4 py-3 border-t border-b border-line hover:bg-s2 text-dim"><div class="flex items-center gap-2 pl-3.5"><span class="font-medium text-mute">Ana Silva</span><span class="text-[11px]">Brightpath</span><span class="ml-auto text-[11px] font-mono">1d</span></div><div class="mt-1.5 flex items-center gap-2 pl-3.5"><span class="text-[11px] px-1.5 py-0.5 rounded border border-line">Not now</span><span class="truncate">Circle back in Q2</span></div></div>
+</section>
+<main class="flex-1 flex flex-col min-w-0">
+<div class="h-14 border-b border-line flex items-center justify-center"><div class="w-[380px] h-9 rounded-lg bg-s1 border border-line hl flex items-center gap-3 px-3 text-dim"><span class="kbd">⌘K</span>Ask Dmail or jump to…</div></div>
+<div class="px-8 pt-6 pb-5 border-b border-line flex items-center gap-3"><img src="https://assets.lovable.dev/chat-visuals/photos/400/1498551172505-8ee7ad69f235.jpg" class="w-10 h-10 rounded-full object-cover"/><div><h2 class="text-[20px] font-semibold tracking-tight leading-tight">Maya Ortiz</h2><div class="text-mute">Head of Ops, Northwind Labs</div></div></div>
+<div class="px-8 py-2.5 text-[11px] text-dim font-mono border-b border-line">Q1 SaaS founders · step 2 · sent from david@dmail-send.co</div>
+<div class="flex-1 px-8 py-5 flex flex-col gap-3">
+<div class="rounded-md border border-line px-4 h-10 flex items-center gap-3 text-mute"><span class="text-dim">You</span><span class="truncate flex-1">Quick idea for Northwind&#39;s outbound in Q1</span><span class="font-mono text-[11px] text-dim">2d</span></div>
+<div class="rounded-[var(--radius)] bg-s1 border border-line hl p-4"><div class="flex items-center mb-2"><span class="font-medium">Maya</span><span class="ml-auto font-mono text-[11px] text-dim">12m</span></div><p class="text-[14px] leading-relaxed">Hi David, this looks useful. Can you send pricing for 20 seats? We&#39;d want to start in January.</p></div>
+<div class="mt-auto rounded-[var(--radius)] bg-s1 border border-lime/40 hl">
+<div class="h-10 px-4 flex items-center gap-2 border-b border-line"><span class="w-1.5 h-1.5 rounded-full bg-lime pulse"></span><span class="text-[11px] uppercase tracking-[0.12em] text-lime font-medium">Draft by Dmail</span></div>
+<p class="px-4 py-4 text-[14px] leading-relaxed">Hi Maya, thanks for the quick reply. For 20 seats it&#39;s $480/month on annual billing, and we can have you live before January. Would a 20-minute call Thursday help?</p>
+<div class="px-4 pb-4 flex items-center gap-2"><button class="h-8 px-3 rounded-md bg-lime text-bg font-semibold flex items-center gap-2">Send <span class="font-mono text-[10px] opacity-70">⌘↵</span></button><button class="h-8 px-3 rounded-md bg-s2 border border-line hl text-mute hover:text-fg">Rewrite shorter</button><button class="h-8 px-3 rounded-md bg-s2 border border-line hl text-mute hover:text-fg">Add meeting link</button><button class="ml-auto h-8 px-3 rounded-md text-dim hover:text-fg">Discard</button></div>
+</div>
+</div>
+</main>
+<aside class="w-[248px] shrink-0 border-l border-line p-5 flex flex-col gap-6 bg-s1/40">
+<div class="rounded-[var(--radius)] bg-s2 border border-line hl p-4 flex items-center justify-between"><span class="text-mute">Lead score</span><span class="flex items-center gap-2 text-lime font-semibold text-[18px]"><span class="w-2 h-2 rounded-full bg-lime pulse"></span>Hot</span></div>
+<dl class="flex flex-col gap-2.5"><div class="flex justify-between"><dt class="text-dim">Site</dt><dd class="font-mono text-[12px]">northwindlabs.com</dd></div><div class="flex justify-between"><dt class="text-dim">Team</dt><dd>48 employees</dd></div><div class="flex justify-between"><dt class="text-dim">Based</dt><dd>Austin, TX</dd></div></dl>
+<div><h3 class="text-[11px] uppercase tracking-[0.12em] text-mute font-medium mb-2.5">Campaign history</h3><div class="flex flex-col gap-2 text-mute"><div class="flex justify-between"><span>Step 1 · opened</span><span class="font-mono text-[11px] text-dim">5d</span></div><div class="flex justify-between"><span>Step 2 · replied</span><span class="font-mono text-[11px] text-lime">12m</span></div></div></div>
+<div class="mt-auto flex flex-col gap-2"><button class="h-8 rounded-md bg-s2 border border-line hl flex items-center justify-between px-3">Mark won <span class="kbd">W</span></button><button class="h-8 rounded-md bg-s2 border border-line hl text-mute flex items-center justify-between px-3">Snooze <span class="kbd">S</span></button><button class="h-8 rounded-md text-dim hover:text-fg text-left px-3">Do not contact</button></div>
+</aside>
+</div>
+</body>
+</html>

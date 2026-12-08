@@ -1,0 +1,742 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public workspace-visible user display identity.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activeWorkspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "activeWorkspaceId", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only PII record containing verified user email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UserWorkspaceRef": {
+      "title": "UserWorkspaceRef",
+      "description": "Per-user membership index referencing accessible team workspaces.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin", "member"]
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["workspaceId", "workspaceName", "role", "addedAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Shared outreach workspace owned by a verified user and accessible to invited team members.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "ownerId", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "Authoritative team membership record inside a workspace.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin", "member"]
+        },
+        "inviteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "joinedAt", "updatedAt"]
+    },
+    "WorkspaceInvite": {
+      "title": "WorkspaceInvite",
+      "description": "Team invitation bound to a target email address and role.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "member"]
+        },
+        "invitedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "revoked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "workspaceId", "email", "role", "invitedByUid", "status", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSyncPulse": {
+      "title": "WorkspaceSyncPulse",
+      "description": "Compact sync timestamp and non-secret workspace counters for real-time team refresh.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "revision": { "type": "integer" },
+        "activeCampaigns": { "type": "integer" },
+        "unreadReplies": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "updatedByUid", "revision", "activeCampaigns", "unreadReplies", "updatedAt"]
+    },
+    "WorkspaceConfig": {
+      "title": "WorkspaceConfig",
+      "description": "Non-secret workspace settings, routing preferences, deliverability toggles, and active chat pointer.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeChatSessionId": { "type": "string", "maxLength": 128 },
+        "globalDailyCap": { "type": "integer" },
+        "globalBatchCap": { "type": "integer" },
+        "minDelaySec": { "type": "integer" },
+        "maxDelaySec": { "type": "integer" },
+        "soundAlertsEnabled": { "type": "boolean" },
+        "autoHaltOnOptOut": { "type": "boolean" },
+        "includeUnsubscribeLink": { "type": "boolean" },
+        "unsubscribeLabel": { "type": "string", "maxLength": 200 },
+        "autoWarmupEnabled": { "type": "boolean" },
+        "warmupDailyTargetPerAccount": { "type": "integer" },
+        "autoCloserEnabled": { "type": "boolean" },
+        "autoCloserMode": { "type": "string", "enum": ["draft_only", "auto_send_hot_buyers"] },
+        "bookingUrl": { "type": "string", "maxLength": 500 },
+        "minConfidence": { "type": "integer" },
+        "defaultClosingTechnique": { "type": "string", "maxLength": 120 },
+        "autoFollowUpQuietDays": { "type": "integer" },
+        "bouncesPerHourLimit": { "type": "integer" },
+        "rotationStrategy": { "type": "string", "enum": ["round_robin_health", "lowest_daily_usage"] },
+        "bypassHealthCheck": { "type": "boolean" },
+        "notifyOnNewReply": { "type": "boolean" },
+        "notifyOnHotBuyerOnly": { "type": "boolean" },
+        "notifyOnCampaignComplete": { "type": "boolean" },
+        "browserPushEnabled": { "type": "boolean" },
+        "soundOnCampaignComplete": { "type": "boolean" },
+        "providerOrder": { "type": "array" },
+        "openRouterAutoSwitch": { "type": "boolean" },
+        "openRouterModels": { "type": "array" },
+        "opencodeModel": { "type": "string", "maxLength": 160 },
+        "ollamaBaseUrl": { "type": "string", "maxLength": 300 },
+        "ollamaModel": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId",
+        "updatedByUid",
+        "activeChatSessionId",
+        "globalDailyCap",
+        "globalBatchCap",
+        "minDelaySec",
+        "maxDelaySec",
+        "soundAlertsEnabled",
+        "autoHaltOnOptOut",
+        "includeUnsubscribeLink",
+        "unsubscribeLabel",
+        "autoWarmupEnabled",
+        "warmupDailyTargetPerAccount",
+        "autoCloserEnabled",
+        "autoCloserMode",
+        "bookingUrl",
+        "minConfidence",
+        "defaultClosingTechnique",
+        "autoFollowUpQuietDays",
+        "bouncesPerHourLimit",
+        "rotationStrategy",
+        "notifyOnNewReply",
+        "notifyOnHotBuyerOnly",
+        "notifyOnCampaignComplete",
+        "browserPushEnabled",
+        "soundOnCampaignComplete",
+        "providerOrder",
+        "openRouterAutoSwitch",
+        "openRouterModels",
+        "opencodeModel",
+        "ollamaBaseUrl",
+        "ollamaModel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceSenderAccount": {
+      "title": "WorkspaceSenderAccount",
+      "description": "Non-secret sender inbox metadata (no passwords or tokens).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 160 },
+        "provider": { "type": "string", "enum": ["gmail_oauth", "gmail_app_password", "custom_smtp"] },
+        "smtpHost": { "type": "string", "maxLength": 200 },
+        "smtpPort": { "type": "integer" },
+        "imapHost": { "type": "string", "maxLength": 200 },
+        "imapPort": { "type": "integer" },
+        "health": { "type": "string", "enum": ["healthy", "cooldown", "rate_limited", "paused", "needs_reauth"] },
+        "dailyLimit": { "type": "integer" },
+        "batchCap": { "type": "integer" },
+        "sentToday": { "type": "integer" },
+        "batchSentCount": { "type": "integer" },
+        "warmupStage": { "type": "string", "maxLength": 64 },
+        "warmupScore": { "type": "integer" },
+        "warmupEnabled": { "type": "boolean" },
+        "warmupDailyTarget": { "type": "integer" },
+        "warmupSentToday": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "email",
+        "displayName",
+        "provider",
+        "smtpHost",
+        "smtpPort",
+        "imapHost",
+        "imapPort",
+        "health",
+        "dailyLimit",
+        "batchCap",
+        "sentToday",
+        "batchSentCount",
+        "warmupStage",
+        "warmupScore",
+        "warmupEnabled",
+        "warmupDailyTarget",
+        "warmupSentToday",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceContact": {
+      "title": "WorkspaceContact",
+      "description": "Workspace lead/contact record persisted across container restarts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "first_name": { "type": "string", "maxLength": 120 },
+        "last_name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 160 },
+        "company": { "type": "string", "maxLength": 200 },
+        "website": { "type": "string", "maxLength": 400 },
+        "custom_1": { "type": "string", "maxLength": 2000 },
+        "why_fit": { "type": "string", "maxLength": 1000 },
+        "offer": { "type": "string", "maxLength": 2000 },
+        "offerSubject": { "type": "string", "maxLength": 300 },
+        "segment": { "type": "string", "maxLength": 160 },
+        "tags": { "type": "array" },
+        "lead_source": { "type": "string", "maxLength": 120 },
+        "industry": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "validationStatus": { "type": "string", "maxLength": 40 },
+        "validationReason": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["active", "replied", "bounced", "unsubscribed", "dnc", "won"] },
+        "lastThreadId": { "type": "string", "maxLength": 200 },
+        "lastMessageId": { "type": "string", "maxLength": 200 },
+        "lastContactedAt": { "type": "string", "maxLength": 64 },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "email",
+        "first_name",
+        "last_name",
+        "role",
+        "company",
+        "website",
+        "custom_1",
+        "why_fit",
+        "offer",
+        "offerSubject",
+        "segment",
+        "tags",
+        "lead_source",
+        "industry",
+        "location",
+        "validationStatus",
+        "validationReason",
+        "status",
+        "lastThreadId",
+        "lastMessageId",
+        "lastContactedAt",
+        "createdAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceSegment": {
+      "title": "WorkspaceSegment",
+      "description": "Audience filter segment inside a workspace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 400 },
+        "filterStatus": { "type": "string", "maxLength": 64 },
+        "filterValidationStatus": { "type": "string", "maxLength": 64 },
+        "filterIndustry": { "type": "string", "maxLength": 160 },
+        "filterLocation": { "type": "string", "maxLength": 160 },
+        "filterLeadSource": { "type": "string", "maxLength": 120 },
+        "filterTag": { "type": "string", "maxLength": 120 },
+        "filterSearch": { "type": "string", "maxLength": 200 },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "name",
+        "description",
+        "filterStatus",
+        "filterValidationStatus",
+        "filterIndustry",
+        "filterLocation",
+        "filterLeadSource",
+        "filterTag",
+        "filterSearch",
+        "createdAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceCampaign": {
+      "title": "WorkspaceCampaign",
+      "description": "Multi-step outbound email campaign configuration and aggregate counters.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "running", "paused", "completed"] },
+        "scheduledStartAt": { "type": "string", "maxLength": 64 },
+        "segmentName": { "type": "string", "maxLength": 160 },
+        "senderAccountIds": { "type": "array" },
+        "contactIds": { "type": "array" },
+        "useAiVariation": { "type": "boolean" },
+        "steps": { "type": "array" },
+        "sentCount": { "type": "integer" },
+        "repliedCount": { "type": "integer" },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "name",
+        "status",
+        "scheduledStartAt",
+        "segmentName",
+        "senderAccountIds",
+        "contactIds",
+        "useAiVariation",
+        "steps",
+        "sentCount",
+        "repliedCount",
+        "createdAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceThread": {
+      "title": "WorkspaceThread",
+      "description": "Prospect reply thread and AI triage metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gmailMessageId": { "type": "string", "maxLength": 250 },
+        "gmailThreadId": { "type": "string", "maxLength": 250 },
+        "inReplyToHeader": { "type": "string", "maxLength": 250 },
+        "contactId": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 160 },
+        "contactEmail": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "company": { "type": "string", "maxLength": 200 },
+        "senderAccountId": { "type": "string", "maxLength": 128 },
+        "senderAccountEmail": { "type": "string", "maxLength": 254 },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "campaignName": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 400 },
+        "originalSentBody": { "type": "string", "maxLength": 20000 },
+        "replyBody": { "type": "string", "maxLength": 20000 },
+        "receivedAtIso": { "type": "string", "maxLength": 64 },
+        "unread": { "type": "boolean" },
+        "category": { "type": "string", "maxLength": 64 },
+        "confidence": { "type": "integer" },
+        "classificationReason": { "type": "string", "maxLength": 500 },
+        "suggestedReply": { "type": "string", "maxLength": 10000 },
+        "repliedBack": { "type": "boolean" },
+        "repliedBackAtIso": { "type": "string", "maxLength": 64 },
+        "repliedBackBody": { "type": "string", "maxLength": 10000 },
+        "won": { "type": "boolean" },
+        "wonAtIso": { "type": "string", "maxLength": 64 },
+        "snoozedUntilIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "gmailMessageId",
+        "gmailThreadId",
+        "inReplyToHeader",
+        "contactId",
+        "contactName",
+        "contactEmail",
+        "company",
+        "senderAccountId",
+        "senderAccountEmail",
+        "campaignId",
+        "campaignName",
+        "subject",
+        "originalSentBody",
+        "replyBody",
+        "receivedAtIso",
+        "unread",
+        "category",
+        "confidence",
+        "classificationReason",
+        "suggestedReply",
+        "repliedBack",
+        "repliedBackAtIso",
+        "repliedBackBody",
+        "won",
+        "wonAtIso",
+        "snoozedUntilIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceDncEntry": {
+      "title": "WorkspaceDncEntry",
+      "description": "Do Not Contact suppression entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "source": { "type": "string", "enum": ["auto_reply", "manual", "bounce", "unsubscribe_link"] },
+        "addedAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "workspaceId", "email", "reason", "source", "addedAtIso", "createdAt", "updatedAt"]
+    },
+    "WorkspaceChatSession": {
+      "title": "WorkspaceChatSession",
+      "description": "Ask Dmail conversation thread persisted across restarts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "messages": { "type": "array" },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "updatedAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "workspaceId", "title", "messages", "createdAtIso", "updatedAtIso", "createdAt", "updatedAt"]
+    },
+    "WorkspaceAiMemory": {
+      "title": "WorkspaceAiMemory",
+      "description": "Long-term workspace AI memory fact.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["voice_tone", "offer_icp", "company_context", "user_preference", "learned_fact", "rule"] },
+        "fact": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "source": { "type": "string", "enum": ["auto", "manual", "chat"] },
+        "pinned": { "type": "boolean" },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "updatedAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "workspaceId", "category", "fact", "source", "pinned", "createdAtIso", "updatedAtIso", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSentLog": {
+      "title": "WorkspaceSentLog",
+      "description": "Recent outbound email send record for continuity after restarts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gmailMessageId": { "type": "string", "maxLength": 250 },
+        "gmailThreadId": { "type": "string", "maxLength": 250 },
+        "toName": { "type": "string", "maxLength": 160 },
+        "toEmail": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "company": { "type": "string", "maxLength": 200 },
+        "senderAccountId": { "type": "string", "maxLength": 128 },
+        "senderAccountEmail": { "type": "string", "maxLength": 254 },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "campaignName": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 20000 },
+        "sentAtIso": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "enum": ["campaign", "reply", "direct", "imap_sent", "warmup", "auto_closer", "quiet_followup"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "gmailMessageId",
+        "gmailThreadId",
+        "toName",
+        "toEmail",
+        "company",
+        "senderAccountId",
+        "senderAccountEmail",
+        "campaignId",
+        "campaignName",
+        "subject",
+        "body",
+        "sentAtIso",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Owner-scoped public display metadata for each signed-in user."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only PII profile isolating user email."
+    },
+    "/users/{userId}/workspaceRefs/{workspaceId}": {
+      "schema": { "$ref": "#/entities/UserWorkspaceRef" },
+      "description": "Per-user list of shared workspaces the user belongs to."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Root workspace document owned by its creator."
+    },
+    "/workspaces/{workspaceId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "Workspace member roster gated by workspace ownership or invite acceptance."
+    },
+    "/workspaces/{workspaceId}/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/WorkspaceInvite" },
+      "description": "Pending and accepted team invitations scoped by email."
+    },
+    "/workspaces/{workspaceId}/sync/{syncId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSyncPulse" },
+      "description": "Real-time non-secret sync signal shared across workspace team members."
+    },
+    "/workspaces/{workspaceId}/config/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceConfig" },
+      "description": "Non-secret workspace configuration and deliverability settings."
+    },
+    "/workspaces/{workspaceId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSenderAccount" },
+      "description": "Non-secret sender account metadata inside the workspace."
+    },
+    "/workspaces/{workspaceId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/WorkspaceContact" },
+      "description": "Workspace leads and contact records."
+    },
+    "/workspaces/{workspaceId}/segments/{segmentId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSegment" },
+      "description": "Saved audience filter segments inside the workspace."
+    },
+    "/workspaces/{workspaceId}/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/WorkspaceCampaign" },
+      "description": "Workspace email outreach campaigns and sequences."
+    },
+    "/workspaces/{workspaceId}/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/WorkspaceThread" },
+      "description": "Inbox reply threads and AI classification state."
+    },
+    "/workspaces/{workspaceId}/dnc/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceDncEntry" },
+      "description": "Do Not Contact suppression list."
+    },
+    "/workspaces/{workspaceId}/chats/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkspaceChatSession" },
+      "description": "Ask Dmail conversation sessions."
+    },
+    "/workspaces/{workspaceId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/WorkspaceAiMemory" },
+      "description": "Persistent workspace AI memory items."
+    },
+    "/workspaces/{workspaceId}/sentLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSentLog" },
+      "description": "Recent outbound email send logs."
+    }
+  }
+}

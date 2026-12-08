@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://assets.lovable.dev/chat-visuals/photos/ data:; form-action 'none'; base-uri 'none'" />
+<title>Sign in</title>
+<script src="https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js" integrity="sha384-v5YF9xS+gLRWdvrQ0u/WRbCkjSIH0NjHIPe8tBL1ZRrmI7PiSH6LLdzs0aAIMCuh" crossorigin="anonymous"></script>
+<script type="application/json" id="lovable-screen">{"screen_id":"sign-in","screen_name":"Sign in","version":1,"target_device":"desktop","fidelity":"detailed","width":1280,"height":832,"summary":"Split 50/50 on the kit's graphite: the left column is a quiet sign-in form with the wordmark, an editorial headline, kit inputs, a lime primary and a secondary Google button. The right half is a full-height moody photo (phone glowing in darkness, the closest listed match to the night-desk brief) under a graphite scrim, with a live \"Replied by Dmail\" card bottom-left that carries the lime pulse.","html":"","design_id":"dmail","direction_id":"dark-console","direction_name":"Graphite console","kit_version":1,"tab_ids":["today","inbox","campaigns","audience","senders","settings"],"set":{"id":"c_pln41k4y:agent#00000000000557#tcb:KJRNK6MM","intent":"Where imagery earns its place in Dmail","position":1}}</script>
+<style>html, body { margin: 0; padding: 0 } body { width: 1280px; min-height: 832px; margin: 0 auto }</style>
+</head>
+<body>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+:root{--kit-bg:#0b0c0e;--kit-surface:#121316;--kit-surface-2:#17191d;--kit-border:#23262b;--kit-border-strong:#2c2f35;--kit-text:#e8e9eb;--kit-muted:#8a8f98;--kit-dim:#5b6068;--kit-accent:#c6f432;--kit-accent-soft:rgba(198,244,50,.12);--kit-accent-text:#0b0c0e;--kit-warn:#f2b33d;--kit-kbd-bg:#1b1d21;--kit-radius:10px;--kit-radius-md:6px;--kit-radius-sm:4px;--kit-font-sans:'Inter Tight',sans-serif;--kit-font-mono:'JetBrains Mono',monospace;--kit-highlight:inset 0 1px 0 #ffffff0d}
+body{background:var(--kit-bg);color:var(--kit-text);font-family:var(--kit-font-sans);font-size:13px}
+.hl{box-shadow:var(--kit-highlight)}
+.kbd{font-family:var(--kit-font-mono);font-size:10px;padding:1px 5px;border-radius:var(--kit-radius-sm);border:1px solid var(--kit-border-strong);background:var(--kit-kbd-bg);color:var(--kit-muted)}
+@keyframes kit-pulse{50%{opacity:.35}}
+.pulse{animation:kit-pulse 1.6s infinite}
+kit-part{display:contents}
+:root{--kit-dock-bottom:0px}
+</style>
+<div data-kit-shell class="flex min-h-full w-full flex-col" style="min-height:100vh;position:relative">
+<main data-kit-content class="flex min-h-0 flex-1 flex-col"><div class="grid grid-cols-2 h-[832px] bg-[var(--kit-bg)]">
+<div class="flex flex-col px-16 py-12">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--kit-accent)]"></span><span class="text-[17px] font-semibold tracking-tight">dmail</span></div>
+<div class="flex-1 flex flex-col justify-center max-w-[400px]">
+<h1 class="text-[40px] leading-[1.05] font-semibold tracking-[-0.02em] text-[var(--kit-text)]" style="text-wrap:balance">Your outbound, running while you sleep.</h1>
+<div class="mt-10 flex flex-col gap-4">
+<label data-kit="input" class="flex flex-col gap-1.5 text-[11px] text-[var(--kit-muted)]" data-kit-tag="" data-kit-slot-meta="Email"><span>Email</span><div class="h-9 px-3 rounded-[var(--kit-radius-md)] bg-[var(--kit-surface)] border border-[var(--kit-border)] hl flex items-center text-[13px] text-[var(--kit-dim)]"><!--kit-slot-->you@company.com<!--/kit-slot--></div></label>
+<label data-kit="input" class="flex flex-col gap-1.5 text-[11px] text-[var(--kit-muted)]" data-kit-tag="" data-kit-slot-meta="Password"><span>Password</span><div class="h-9 px-3 rounded-[var(--kit-radius-md)] bg-[var(--kit-surface)] border border-[var(--kit-border)] hl flex items-center text-[13px] text-[var(--kit-dim)]"><!--kit-slot-->••••••••••<!--/kit-slot--></div></label>
+</div>
+<div class="mt-6 flex items-center gap-3">
+<button data-kit="button-primary" class="h-8 px-3 rounded-[var(--kit-radius-md)] bg-[var(--kit-accent)] text-[var(--kit-accent-text)] font-semibold text-[12px] flex items-center gap-2" data-kit-tag="" data-kit-slot-meta="↵"><!--kit-slot-->Sign in<!--/kit-slot--><span class="font-[family-name:var(--kit-font-mono)] text-[10px] opacity-70">↵</span></button>
+<button data-kit="button-secondary" class="h-8 px-3 rounded-[var(--kit-radius-md)] bg-[var(--kit-surface-2)] border border-[var(--kit-border)] hl text-[12px] text-[var(--kit-muted)] flex items-center gap-2 hover:text-[var(--kit-text)]" data-kit-tag="" data-kit-slot-meta="G"><!--kit-slot-->Continue with Google<!--/kit-slot--><span class="kbd">G</span></button>
+</div>
+<p class="mt-8 text-[12px] text-[var(--kit-muted)]">New here? <a class="text-[var(--kit-text)] underline underline-offset-4 decoration-[var(--kit-border-strong)]">Create an account</a></p>
+</div>
+</div>
+<div class="relative overflow-hidden border-l border-[var(--kit-border)]">
+<img src="https://assets.lovable.dev/chat-visuals/photos/1600/1423784346385-c1d4dac9893a.jpg" class="absolute inset-0 w-full h-full object-cover opacity-80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[var(--kit-bg)] via-transparent to-[var(--kit-bg)]/40"></div>
+<div class="absolute left-10 bottom-10 w-[340px] rounded-[var(--kit-radius)] bg-[var(--kit-surface-2)] border border-[var(--kit-border)] border-l-2 border-l-[var(--kit-accent)] hl px-4 py-3">
+<div class="flex items-center gap-2 text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--kit-accent)] pulse"></span><span class="font-medium text-[var(--kit-accent)]">Replied by Dmail</span><span class="ml-auto font-[family-name:var(--kit-font-mono)] text-[var(--kit-dim)]">3:12 AM</span></div>
+<p class="mt-1.5 text-[13px] text-[var(--kit-text)]">Maya at Northwind booked a call</p>
+</div>
+</div>
+</div></main><!--/kit-content-->
+</div>
+</body>
+</html>

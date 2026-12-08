@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://assets.lovable.dev/chat-visuals/photos/ data:; form-action 'none'; base-uri 'none'" />
+<title>Campaigns</title>
+<script src="https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js" integrity="sha384-v5YF9xS+gLRWdvrQ0u/WRbCkjSIH0NjHIPe8tBL1ZRrmI7PiSH6LLdzs0aAIMCuh" crossorigin="anonymous"></script>
+<script type="application/json" id="lovable-screen">{"screen_id":"campaigns","screen_name":"Campaigns","version":1,"target_device":"desktop","fidelity":"detailed","width":1280,"height":832,"summary":"Campaigns screen in the graphite console look: the same left rail with Campaigns lit and the ⌘K bar, an editorial headline with key-hinted New campaign, then a dense campaign table whose Q1 row expands into a vertical sequence timeline beside an audience, senders, window and spam panel; lime marks only live states and the winning A/B variant.","html":"","design_id":"dmail","direction_id":"dark-console","direction_name":"dark-console","kit_failed":true,"set":{"id":"c_pln41k4y:agent#00000000000144#tcb:J522JZAR","intent":"Inbox and Campaigns in the dark console look","position":2}}</script>
+<style>html, body { margin: 0; padding: 0 } body { width: 1280px; min-height: 832px; margin: 0 auto }</style>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">@theme{--color-bg:#0b0c0e;--color-s1:#121316;--color-s2:#17191d;--color-line:#23262b;--color-fg:#e8e9eb;--color-mute:#8a8f98;--color-dim:#5b6068;--color-lime:#c6f432;--color-amber:#f2b33d;--font-sans:'Inter Tight',sans-serif;--font-mono:'JetBrains Mono',monospace;}</style>
+<style>:root{--bg:#0b0c0e;--radius:10px}body{background:var(--bg);font-family:'Inter Tight',sans-serif;color:#e8e9eb}.hl{box-shadow:inset 0 1px 0 #ffffff0d}.kbd{font-family:'JetBrains Mono';font-size:10px;padding:1px 5px;border-radius:4px;border:1px solid #2c2f35;background:#1b1d21;color:#8a8f98}@keyframes p{50%{opacity:.35}}.pulse{animation:p 1.6s infinite}</style>
+<div class="min-h-screen flex bg-bg text-fg text-[13px]">
+<aside class="w-[208px] shrink-0 border-r border-line flex flex-col px-3 py-4 bg-s1/40">
+<div data-kit-slot="brand" class="flex items-center gap-2 px-2 mb-6"><div class="w-6 h-6 rounded-md bg-lime grid place-items-center text-bg font-bold text-[13px]">D</div><span class="font-semibold tracking-tight">Dmail</span></div>
+<nav class="flex flex-col gap-0.5">
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Today</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Inbox<span class="ml-auto text-[11px] text-fg">12</span></a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md bg-s2 hl text-fg"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Campaigns</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Audience</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Senders</a>
+</nav>
+<a class="mt-auto flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Settings</a>
+</aside>
+<main class="flex-1 flex flex-col">
+<div class="h-14 border-b border-line flex items-center justify-center"><div class="w-[440px] h-9 rounded-lg bg-s1 border border-line hl flex items-center gap-3 px-3 text-dim"><span class="kbd">⌘K</span>Ask Dmail or jump to…</div></div>
+<div class="px-10 pt-8 pb-6 flex items-end justify-between">
+<div><h1 data-kit-slot="title" class="text-[28px] leading-none font-semibold tracking-[-0.03em]">Campaigns</h1>
+<p data-kit-slot="subtitle" class="mt-2.5 text-mute">Q1 SaaS founders is your best this month: <span class="text-fg">6 replies from 212 sent.</span></p></div>
+<button class="h-8 px-3 rounded-md bg-lime text-bg font-semibold text-[12px] flex items-center gap-2">New campaign <span class="font-mono text-[10px] opacity-70">N</span></button>
+</div>
+<section class="mx-10 mb-10 rounded-[var(--radius)] bg-s1 border border-line hl overflow-hidden">
+<div class="h-9 px-4 grid grid-cols-[1fr_90px_110px_80px_80px_80px_90px] items-center text-[11px] uppercase tracking-[0.1em] text-dim border-b border-line"><span>Campaign</span><span>Status</span><span>Progress</span><span class="text-right">Sent</span><span class="text-right">Open</span><span class="text-right">Replies</span><span class="text-right">Senders</span></div>
+<div class="h-12 px-4 grid grid-cols-[1fr_90px_110px_80px_80px_80px_90px] items-center bg-s2 border-l-2 border-lime"><span class="font-medium flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-lime pulse"></span>Q1 SaaS founders</span><span class="text-lime text-[12px]">Live</span><span class="text-mute">step 3 of 4</span><span class="text-right font-mono text-[12px]">212</span><span class="text-right font-mono text-[12px]">38%</span><span class="text-right font-mono text-[12px] text-lime">6</span><span class="text-right text-mute">3</span></div>
+<div class="grid grid-cols-[1fr_300px] border-b border-line bg-bg/40">
+<div class="p-5 pl-8">
+<div class="flex items-center justify-between mb-4"><h2 class="text-[11px] uppercase tracking-[0.12em] text-mute font-medium">Sequence</h2><div class="flex gap-1.5 items-center text-dim text-[11px]"><span class="kbd">J</span><span class="kbd">K</span>step<span class="kbd ml-2">E</span>edit</div></div>
+<div class="relative border-l border-line ml-1 flex flex-col gap-2">
+<div class="relative pl-6"><span class="absolute -left-[5px] top-4 w-2.5 h-2.5 rounded-full bg-lime"></span><div class="rounded-lg bg-s1 border border-line hl px-4 py-3"><div class="flex items-center gap-3"><span class="font-mono text-[11px] text-dim w-12">Day 0</span><span class="font-medium flex-1">Quick question about <span class="font-mono text-[12px] text-mute">{{company}}</span></span><span class="text-mute text-[12px]">212 · 81 · <span class="text-fg">4</span></span></div><div class="mt-2.5 ml-[60px] flex gap-2 text-[12px]"><span class="px-2 py-0.5 rounded border border-line text-mute">A 34%</span><span class="px-2 py-0.5 rounded bg-lime/12 text-lime">B 42% winning</span></div></div></div>
+<div class="relative pl-6"><span class="absolute -left-[5px] top-4 w-2.5 h-2.5 rounded-full bg-fg"></span><div class="rounded-lg bg-s1 border border-line px-4 py-3 flex items-center gap-3"><span class="font-mono text-[11px] text-dim w-12">Day 3</span><span class="font-medium flex-1">Re: quick question</span><span class="text-mute text-[12px]">164 · 52 · <span class="text-fg">2</span></span></div></div>
+<div class="relative pl-6"><span class="absolute -left-[5px] top-4 w-2.5 h-2.5 rounded-full bg-fg"></span><div class="rounded-lg bg-s1 border border-line px-4 py-3 flex items-center gap-3"><span class="font-mono text-[11px] text-dim w-12">Day 7</span><span class="font-medium flex-1">Worth a look?</span><span class="text-mute text-[12px]">58 · 15 · <span class="text-fg">0</span></span></div></div>
+<div class="relative pl-6"><span class="absolute -left-[5px] top-4 w-2.5 h-2.5 rounded-full border border-dim bg-bg"></span><div class="rounded-lg border border-dashed border-line px-4 py-3 flex items-center gap-3 text-mute"><span class="font-mono text-[11px] text-dim w-12">Day 14</span><span class="flex-1">Closing the loop</span><span class="text-dim text-[12px]">— · — · —</span></div></div>
+</div>
+</div>
+<aside class="border-l border-line p-5 flex flex-col gap-4">
+<div><div class="text-[11px] uppercase tracking-[0.12em] text-dim mb-1">Audience</div><div class="font-medium">480 contacts</div><div class="text-mute text-[12px]">Founders, SaaS, 10–50 staff</div></div>
+<div><div class="text-[11px] uppercase tracking-[0.12em] text-dim mb-1">Senders</div><div class="font-medium">3 accounts rotating</div></div>
+<div><div class="text-[11px] uppercase tracking-[0.12em] text-dim mb-1">Sending window</div><div class="font-medium">Mon–Fri 8:00–17:00</div><div class="text-mute text-[12px]">recipient time</div></div>
+<div class="flex items-center justify-between rounded-md bg-s2 border border-line px-3 h-9"><span class="text-mute">Spam check</span><span class="flex items-center gap-1.5 text-lime text-[12px]"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Clean</span></div>
+<button class="mt-auto h-9 rounded-md bg-s2 border border-line hl flex items-center justify-center gap-2 hover:text-fg">Rewrite with Dmail <span class="kbd">⌘J</span></button>
+</aside>
+</div>
+<div class="h-12 px-4 grid grid-cols-[1fr_90px_110px_80px_80px_80px_90px] items-center hover:bg-s2"><span class="font-medium flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Agency owners EU</span><span class="text-lime text-[12px]">Live</span><span class="text-mute">step 2 of 4</span><span class="text-right font-mono text-[12px]">141</span><span class="text-right font-mono text-[12px]">31%</span><span class="text-right font-mono text-[12px]">3</span><span class="text-right text-mute">2</span></div>
+<div class="h-12 px-4 grid grid-cols-[1fr_90px_110px_80px_80px_80px_90px] items-center border-t border-line text-mute hover:bg-s2"><span class="font-medium flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Dormant leads revival</span><span><span class="text-[11px] px-1.5 py-0.5 rounded border border-line">Paused</span></span><span class="text-dim">step 1 of 3</span><span class="text-right font-mono text-[12px]">88</span><span class="text-right font-mono text-[12px]">22%</span><span class="text-right font-mono text-[12px]">1</span><span class="text-right">1</span></div>
+<div class="h-12 px-4 grid grid-cols-[1fr_90px_110px_80px_80px_80px_90px] items-center border-t border-line text-dim hover:bg-s2"><span class="font-medium text-mute flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full border border-dim border-dashed"></span>Webinar follow-up</span><span class="text-[12px]">Draft</span><span>—</span><span class="text-right">—</span><span class="text-right">—</span><span class="text-right">—</span><span class="text-right">—</span></div>
+</section>
+</main>
+</div>
+</body>
+</html>

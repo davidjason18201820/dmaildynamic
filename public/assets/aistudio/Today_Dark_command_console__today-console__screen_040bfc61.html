@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://assets.lovable.dev/chat-visuals/photos/ data:; form-action 'none'; base-uri 'none'" />
+<title>Today: Dark command console</title>
+<script src="https://cdn.gpteng.co/npm/tailwindcss/browser/4.2.4/dist/index.global.js" integrity="sha384-v5YF9xS+gLRWdvrQ0u/WRbCkjSIH0NjHIPe8tBL1ZRrmI7PiSH6LLdzs0aAIMCuh" crossorigin="anonymous"></script>
+<script type="application/json" id="lovable-screen">{"screen_id":"today-console","screen_name":"Today: Dark command console","version":1,"target_device":"desktop","fidelity":"detailed","width":1280,"height":832,"summary":"Dark graphite console with a slim icon rail, a centered ⌘K field, and a big '4 buyers waiting' headline with a pulsing lime live dot. A dense keyboard-driven reply list with portrait avatars sits beside a 10-bar sender health column, and a compact campaigns strip runs below. Lime is reserved for live and hot states.","html":"","design_id":"dmail","direction_id":"dark-console","direction_name":"Dark console","set":{"id":"c_pln41k4y:agent#00000000000079#tcb:GVPSTZYO","intent":"Three takes on the new Today screen for Dmail","position":2,"alternatives":true}}</script>
+<style>html, body { margin: 0; padding: 0 } body { width: 1280px; min-height: 832px; margin: 0 auto }</style>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">@theme{--color-bg:#0b0c0e;--color-s1:#121316;--color-s2:#17191d;--color-line:#23262b;--color-fg:#e8e9eb;--color-mute:#8a8f98;--color-dim:#5b6068;--color-lime:#c6f432;--color-amber:#f2b33d;--font-sans:'Inter Tight',sans-serif;--font-mono:'JetBrains Mono',monospace;}</style>
+<style>:root{--bg:#0b0c0e;--radius:10px}body{background:var(--bg);font-family:'Inter Tight',sans-serif;color:#e8e9eb}.hl{box-shadow:inset 0 1px 0 #ffffff0d}.kbd{font-family:'JetBrains Mono';font-size:10px;padding:1px 5px;border-radius:4px;border:1px solid #2c2f35;background:#1b1d21;color:#8a8f98}@keyframes p{50%{opacity:.35}}.pulse{animation:p 1.6s infinite}</style>
+<div class="min-h-screen flex bg-bg text-fg text-[13px]">
+<aside class="w-[208px] shrink-0 border-r border-line flex flex-col px-3 py-4 bg-s1/40">
+<div data-kit-slot="brand" class="flex items-center gap-2 px-2 mb-6"><div class="w-6 h-6 rounded-md bg-lime grid place-items-center text-bg font-bold text-[13px]">D</div><span class="font-semibold tracking-tight">Dmail</span></div>
+<nav class="flex flex-col gap-0.5">
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md bg-s2 hl text-fg"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Today</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Inbox<span class="ml-auto text-[11px] text-fg">12</span></a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Campaigns</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Audience</a>
+<a class="flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Senders</a>
+</nav>
+<a class="mt-auto flex items-center gap-2.5 px-2 h-8 rounded-md text-mute hover:bg-s2"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span>Settings</a>
+</aside>
+<main class="flex-1 flex flex-col">
+<div class="h-14 border-b border-line flex items-center justify-center"><div class="w-[440px] h-9 rounded-lg bg-s1 border border-line hl flex items-center gap-3 px-3 text-dim"><span class="kbd">⌘K</span>Ask Dmail or jump to…</div></div>
+<div class="px-10 pt-9 pb-8 flex items-end justify-between">
+<div><h1 class="text-[40px] leading-none font-semibold tracking-[-0.03em] flex items-center gap-4"><span class="relative w-3 h-3"><span class="absolute inset-0 rounded-full bg-lime pulse"></span><span class="absolute -inset-1.5 rounded-full bg-lime/15"></span></span>4 buyers waiting</h1>
+<p class="mt-3 text-mute flex items-center gap-2"><span class="text-lime">Sending</span>· 142 / 600 today · next in <span class="font-mono text-fg text-[12px]">38s</span></p></div>
+<button class="h-8 px-3 rounded-md bg-s2 border border-line hl text-mute flex items-center gap-2 hover:text-fg">Pause <span class="kbd">P</span></button>
+</div>
+<div class="px-10 grid grid-cols-[1fr_300px] gap-5">
+<section class="rounded-[var(--radius)] bg-s1 border border-line hl">
+<header class="h-11 px-4 flex items-center justify-between border-b border-line"><h2 class="text-[11px] uppercase tracking-[0.12em] text-mute font-medium">Needs a reply</h2><div class="flex gap-1.5 items-center text-dim text-[11px]"><span class="kbd">J</span><span class="kbd">K</span>move<span class="kbd ml-2">R</span>reply</div></header>
+<div class="h-14 px-4 flex items-center gap-3 bg-s2 border-l-2 border-lime"><img src="https://assets.lovable.dev/chat-visuals/photos/400/1712821125604-4ca6b1f86488.jpg" class="w-7 h-7 rounded-full object-cover"/><div class="w-40"><div class="font-medium">Maya Ortiz</div><div class="text-[11px] text-dim">Northwind Labs</div></div><span class="text-[11px] px-1.5 py-0.5 rounded bg-lime/12 text-lime">Interested</span><span class="flex-1 truncate">Can you send pricing for 20 seats?</span><span class="text-dim text-[11px] font-mono">12m</span><button class="h-7 px-2.5 rounded-md bg-lime text-bg font-semibold text-[12px] flex items-center gap-1.5"><span class="font-mono text-[10px] opacity-70">R</span>Draft reply</button></div>
+<div class="h-14 px-4 flex items-center gap-3 border-t border-line hover:bg-s2"><img src="https://assets.lovable.dev/chat-visuals/photos/400/1506863530036-1efeddceb993.jpg" class="w-7 h-7 rounded-full object-cover"/><div class="w-40"><div class="font-medium">Tom Becker</div><div class="text-[11px] text-dim">Halcyon</div></div><span class="text-[11px] px-1.5 py-0.5 rounded bg-s2 border border-line text-fg">Meeting</span><span class="flex-1 truncate text-mute">Thursday 2pm works</span><span class="text-dim text-[11px] font-mono">1h</span></div>
+<div class="h-14 px-4 flex items-center gap-3 border-t border-line hover:bg-s2"><img src="https://assets.lovable.dev/chat-visuals/photos/400/1606143412458-acc5f86de897.jpg" class="w-7 h-7 rounded-full object-cover"/><div class="w-40"><div class="font-medium">Priya Nair</div><div class="text-[11px] text-dim">Fernhill</div></div><span class="text-[11px] px-1.5 py-0.5 rounded bg-s2 border border-line text-mute">Question</span><span class="flex-1 truncate text-mute">Does this integrate with HubSpot?</span><span class="text-dim text-[11px] font-mono">3h</span></div>
+<div class="h-14 px-4 flex items-center gap-3 border-t border-line hover:bg-s2"><img src="https://assets.lovable.dev/chat-visuals/photos/400/1517462964-21fdcec3f25b.jpg" class="w-7 h-7 rounded-full object-cover"/><div class="w-40"><div class="font-medium">Leo Grant</div><div class="text-[11px] text-dim">Stackwise</div></div><span class="text-[11px] px-1.5 py-0.5 rounded bg-lime/12 text-lime">Interested</span><span class="flex-1 truncate text-mute">Forwarding to our COO</span><span class="text-dim text-[11px] font-mono">5h</span></div>
+</section>
+<section class="rounded-[var(--radius)] bg-s1 border border-line hl p-4">
+<div class="flex justify-between items-center mb-4"><h2 class="text-[11px] uppercase tracking-[0.12em] text-mute font-medium">Senders</h2><span class="text-[11px] text-dim">9 / 10 healthy</span></div>
+<div class="flex items-end gap-1.5 h-20">
+<div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-[80%] rounded-sm bg-amber"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div><div class="flex-1 h-full rounded-sm bg-lime/70"></div>
+</div>
+<div class="mt-5 rounded-md bg-s2 border border-line px-3 py-2.5 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber"></span><span class="font-mono text-[11px] flex-1 truncate">ops@dmail-send.co</span><span class="text-amber text-[12px] font-medium">80%</span></div>
+</section>
+<section class="col-span-2 rounded-[var(--radius)] bg-s1 border border-line hl mb-10">
+<header class="h-11 px-4 flex items-center border-b border-line"><h2 class="text-[11px] uppercase tracking-[0.12em] text-mute font-medium">Campaigns</h2></header>
+<div class="grid grid-cols-3 divide-x divide-line">
+<div class="px-4 h-14 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span><span class="font-medium flex-1">Q1 SaaS founders</span><span class="text-mute">38% open</span><span class="text-fg">6 replies</span></div>
+<div class="px-4 h-14 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span><span class="font-medium flex-1">Agency owners EU</span><span class="text-mute">step 2/4</span><span class="text-fg">3 replies</span></div>
+<div class="px-4 h-14 flex items-center gap-3 text-dim"><span class="w-1.5 h-1.5 rounded-full border border-dim"></span><span class="font-medium flex-1 text-mute">Dormant leads revival</span><span class="text-[11px] px-1.5 py-0.5 rounded border border-line">Paused</span></div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

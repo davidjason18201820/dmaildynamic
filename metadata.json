@@ -1,0 +1,8 @@
+{
+  "name": "Remix Dmail",
+  "description": "Autonomous multi-account cold email outreach console with 24/7 server execution, team workspaces, free lead discovery, and AI reply triage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
