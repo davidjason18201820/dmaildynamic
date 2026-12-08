@@ -10,6 +10,9 @@ import { useOutreach } from '../context/OutreachContext';
 import { auth, googleProvider, setInMemorySheetsAccessToken } from '../firebase';
 import signInHero from '../assets/images/signin_console_hero_1796555936651.jpg';
 
+const SIGNIN_HERO_URL =
+  'https://assets.lovable.dev/chat-visuals/photos/1600/1423784346385-c1d4dac9893a.jpg';
+
 function GoogleLogoIcon() {
   return (
     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -35,6 +38,7 @@ function GoogleLogoIcon() {
 
 export function SignInView() {
   const { loginAccount, registerAccount, loginWithFirebaseToken } = useOutreach();
+  const [heroSrc, setHeroSrc] = useState<string>(SIGNIN_HERO_URL);
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -275,8 +279,13 @@ export function SignInView() {
       {/* Right / Responsive: Architectural Obsidian & Lime Brand Panel */}
       <div className="flex relative overflow-hidden border-t lg:border-t-0 lg:border-l border-[#23262b] bg-[#0e1013] items-end p-5 sm:p-8 lg:p-12 min-h-[260px] sm:min-h-[320px] lg:min-h-screen">
         <img
-          src={signInHero}
+          src={heroSrc}
           alt="Dmail dark console workspace"
+          onError={() => {
+            if (heroSrc !== signInHero) {
+              setHeroSrc(signInHero);
+            }
+          }}
           className="absolute inset-0 w-full h-full object-cover object-center opacity-95"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c0e]/90 via-[#0b0c0e]/25 to-transparent" />
