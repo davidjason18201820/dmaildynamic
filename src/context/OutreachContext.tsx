@@ -62,6 +62,7 @@ import {
   fetchTokenLimits,
   fetchWorkspacesApi,
   fetchWorkspaceStateApi,
+  fetchWorkspaceVaultBackupApi,
   followUpQuietLeadsServerApi,
   generateLeadOffersApi,
   HealthStatus,
@@ -82,6 +83,7 @@ import {
   renameChatSessionApi,
   researchSalesTechniquesApi,
   restoreWorkspaceFromBackupApi,
+  restoreWorkspaceVaultApi,
   resumeCampaignServerApi,
   retryCampaignFailedJobsApi,
   revokeTeamInviteApi,
@@ -89,6 +91,7 @@ import {
   runWarmupCycleApi,
   savePersonalKeysApi,
   saveWorkspaceStateApi,
+  SealedVaultEnvelope,
   selectChatSessionApi,
   selectTeamWorkspaceApi,
   sendAgentCommand,
@@ -112,7 +115,9 @@ import {
   findFirestoreWorkspaceIdForUser,
   getDeterministicFirebaseWorkspaceId,
   loadWorkspaceFromFirestore,
+  loadWorkspaceSealedVaultFromFirestore,
   resetFirestoreSyncCaches,
+  saveWorkspaceSealedVaultToFirestore,
   syncWorkspaceToFirestore,
 } from '../services/firestoreSyncService';
 import {
@@ -528,6 +533,37 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
   const getClientCacheKey = (email?: string | null) =>
     email?.trim() ? `dmail_client_cache_v4_${email.trim().toLowerCase()}` : 'dmail_client_cache_v3';
 
+  const getSealedVaultCacheKey = (email?: string | null, workspaceId?: string | null) =>
+    `dmail_sealed_vault_v1_${(email || 'anon').trim().toLowerCase()}_${workspaceId || 'default'}`;
+
+  const readLocalSealedVault = (
+    email?: string | null,
+    workspaceId?: string | null,
+  ): SealedVaultEnvelope | null => {
+    try {
+      const raw = localStorage.getItem(getSealedVaultCacheKey(email, workspaceId));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as SealedVaultEnvelope;
+      return parsed?.v === 1 && parsed?.alg === 'aes-256-gcm' && parsed?.iv && parsed?.tag && parsed?.data
+        ? parsed
+        : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const writeLocalSealedVault = (
+    vault: SealedVaultEnvelope,
+    email?: string | null,
+    workspaceId?: string | null,
+  ) => {
+    try {
+      localStorage.setItem(getSealedVaultCacheKey(email, workspaceId), JSON.stringify(vault));
+    } catch {
+      // ignore storage quota errors
+    }
+  };
+
   const readClientCache = (email?: string | null): Partial<WorkspaceStateData> | null => {
     try {
       const normalized = email?.trim().toLowerCase();
@@ -710,6 +746,21 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
   const firestoreSyncTimerRef = useRef<number | null>(null);
   const activeWorkspaceNameRef = useRef<string>('Workspace');
 
+  const syncSealedVaultBackup = useCallback(async (workspaceId: string, email?: string | null) => {
+    if (!workspaceId) return;
+    try {
+      const res = await fetchWorkspaceVaultBackupApi();
+      if (!res?.sealedVault || res.count <= 0) return;
+      writeLocalSealedVault(res.sealedVault, email, workspaceId);
+      const latestUser = auth.currentUser;
+      if (latestUser) {
+        await saveWorkspaceSealedVaultToFirestore(latestUser, workspaceId, res.sealedVault, res.count);
+      }
+    } catch {
+      // ignore if user is non-admin or backend offline
+    }
+  }, []);
+
   const scheduleFirestoreSync = useCallback((nextData: WorkspaceStateData) => {
     const fbUser = auth.currentUser;
     if (!fbUser || !workspaceLoadedRef.current) return;
@@ -728,8 +779,11 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
         activeWorkspaceNameRef.current || 'Workspace',
         nextData,
       );
+      if (Array.isArray(nextData.accounts) && nextData.accounts.some((a) => a.health !== 'needs_reauth')) {
+        void syncSealedVaultBackup(wsId, currentUserEmailRef.current);
+      }
     }, 1500);
-  }, []);
+  }, [syncSealedVaultBackup]);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -1210,14 +1264,44 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
         const wsData = await fetchWorkspaceStateApi();
         let stateToApply = wsData.data;
 
-        // Ensure Firestore cloud persistence is bootstrapped and restore any sections wiped by server republish/restart
+        let fsWsIdForVault: string | null = null;
         if (fbUser) {
-          const fsWsId = await findFirestoreWorkspaceIdForUser(fbUser);
+          fsWsIdForVault = await findFirestoreWorkspaceIdForUser(fbUser);
           await ensureFirestoreWorkspaceBootstrap(
             fbUser,
             activeWsId,
             activeWsObj?.name || `${me.user.name || 'My'}'s Workspace`,
           );
+        }
+
+        // Restore sealed Gmail OAuth / SMTP credentials onto fresh/restarted server before state recovery
+        const serverVaultCheck = await fetchWorkspaceVaultBackupApi().catch(() => null);
+        if (serverVaultCheck && serverVaultCheck.count === 0) {
+          let sealedVaultBackup: SealedVaultEnvelope | null = null;
+          if (fbUser) {
+            sealedVaultBackup = await loadWorkspaceSealedVaultFromFirestore(fbUser, activeWsId);
+            if (!sealedVaultBackup && fsWsIdForVault && fsWsIdForVault !== activeWsId) {
+              sealedVaultBackup = await loadWorkspaceSealedVaultFromFirestore(fbUser, fsWsIdForVault);
+            }
+          }
+          if (!sealedVaultBackup) {
+            sealedVaultBackup = readLocalSealedVault(me.user.email, activeWsId);
+          }
+          if (sealedVaultBackup) {
+            try {
+              const vaultRestored = await restoreWorkspaceVaultApi(sealedVaultBackup);
+              if (vaultRestored?.restoredCount > 0 && vaultRestored.data) {
+                stateToApply = vaultRestored.data;
+              }
+            } catch {
+              // Key mismatch or offline: continue with state restore and let user re-auth if needed
+            }
+          }
+        }
+
+        // Ensure Firestore cloud persistence is bootstrapped and restore any sections wiped by server republish/restart
+        if (fbUser) {
+          const fsWsId = fsWsIdForVault || (await findFirestoreWorkspaceIdForUser(fbUser));
           let cloudBackup = await loadWorkspaceFromFirestore(
             fbUser,
             activeWsId,
@@ -1303,6 +1387,9 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
 
         applyServerState(stateToApply);
         startSseStream();
+        if (Array.isArray(stateToApply.accounts) && stateToApply.accounts.some((a) => a.health !== 'needs_reauth')) {
+          void syncSealedVaultBackup(activeWsId, me.user.email);
+        }
       }
 
       await refreshPersonalKeysStatus(me.user.email);
@@ -1325,6 +1412,7 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
     refreshSalesPlaybook,
     refreshTokenLimits,
     startSseStream,
+    syncSealedVaultBackup,
   ]);
 
   // Register global 401 session recovery handler for all API calls
@@ -1376,10 +1464,14 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
         setActiveNav(navParam);
       }
       if (gmailConnected) {
+        const wsIdNow = getMemoryWorkspaceId();
+        if (wsIdNow) {
+          void syncSealedVaultBackup(wsIdNow, currentUserEmailRef.current);
+        }
         pushToast({
           tone: 'success',
           title: `Gmail connected: ${gmailConnected}`,
-          message: 'Encrypted OAuth tokens saved on the server for HTTPS sending & reply sync.',
+          message: 'Encrypted OAuth tokens backed up for automatic recovery across restarts.',
         });
       }
       if (oauthError && getMemoryWorkspaceId()) {
@@ -1404,7 +1496,7 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
     return () => {
       stopSseStream();
     };
-  }, [hydrateAuthenticatedSession, pushToast, stopSseStream]);
+  }, [hydrateAuthenticatedSession, pushToast, stopSseStream, syncSealedVaultBackup]);
 
   const registerAccount = useCallback(
     async (params: { email: string; password: string; name?: string }) => {
@@ -1707,13 +1799,17 @@ export function OutreachProvider({ children }: { children: React.ReactNode }) {
 
       setAccounts(nextAccounts);
       void persistPartialState({ accounts: nextAccounts });
+      const wsIdNow = getMemoryWorkspaceId();
+      if (wsIdNow) {
+        void syncSealedVaultBackup(wsIdNow, currentUserEmailRef.current);
+      }
       pushToast({
         tone: 'success',
         title: `Sender connected: ${params.email}`,
-        message: 'Verified SMTP/IMAP credentials encrypted in vault.',
+        message: 'Verified credentials encrypted & backed up in vault.',
       });
     },
-    [accounts, currentUser, persistPartialState, pushToast],
+    [accounts, currentUser, persistPartialState, pushToast, syncSealedVaultBackup],
   );
 
   const updateAccount = useCallback(

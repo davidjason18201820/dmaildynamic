@@ -6,6 +6,7 @@ import {
   limit,
   query,
   serverTimestamp,
+  setDoc,
   Timestamp,
   writeBatch,
   WriteBatch,
@@ -1074,10 +1075,107 @@ export async function syncWorkspaceToFirestore(
 
   try {
     await commitBatchedOps(ops);
-    // Populate createdAtCache for any newly created documents using Timestamp.now() only after
-    // fetching lazily if updated again, OR fetch their actual Timestamps lightly in background?
-    // Even cleaner: fetch createdAt only on missingMetaOps <= 25 next time, which calls getDoc on first re-edit!
   } catch (err) {
     console.warn('Firestore sync warning:', err instanceof Error ? err.message : err);
+  }
+}
+
+export interface FirestoreSealedVaultEnvelope {
+  v: number;
+  alg: string;
+  iv: string;
+  tag: string;
+  data: string;
+}
+
+export async function loadWorkspaceSealedVaultFromFirestore(
+  fbUser: User,
+  workspaceId: string,
+): Promise<FirestoreSealedVaultEnvelope | null> {
+  if (!fbUser?.uid || !workspaceId) return null;
+  const wsId = sanitizeFirestoreId(workspaceId, 'ws');
+  const vaultRef = doc(db, 'workspaces', wsId, 'vault', 'default');
+  try {
+    const snap = await getDoc(vaultRef);
+    if (!snap.exists()) return null;
+    const d = snap.data();
+    if (d?.createdAt instanceof Timestamp) {
+      createdAtCache.set(`workspaces/${wsId}/vault/default`, d.createdAt);
+    }
+    if (
+      d?.v === 1 &&
+      d?.alg === 'aes-256-gcm' &&
+      typeof d?.iv === 'string' &&
+      typeof d?.tag === 'string' &&
+      typeof d?.data === 'string' &&
+      d.iv &&
+      d.tag &&
+      d.data
+    ) {
+      return {
+        v: 1,
+        alg: 'aes-256-gcm',
+        iv: d.iv,
+        tag: d.tag,
+        data: d.data,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveWorkspaceSealedVaultToFirestore(
+  fbUser: User,
+  workspaceId: string,
+  sealedVault: FirestoreSealedVaultEnvelope,
+  accountCount: number,
+): Promise<void> {
+  if (!fbUser?.uid || !workspaceId || !sealedVault?.data) return;
+  const uid = sanitizeFirestoreId(fbUser.uid, 'usr');
+  const wsId = sanitizeFirestoreId(workspaceId, 'ws');
+  const path = `workspaces/${wsId}/vault/default`;
+  const vaultRef = doc(db, 'workspaces', wsId, 'vault', 'default');
+
+  const coreFields = {
+    workspaceId: wsId,
+    updatedByUid: uid,
+    v: 1,
+    alg: 'aes-256-gcm',
+    iv: clampStr(sealedVault.iv, 128),
+    tag: clampStr(sealedVault.tag, 128),
+    data: clampStr(sealedVault.data, 200000),
+    accountCount: clampInt(accountCount, 0, 100, 1),
+  };
+
+  const hashMap = getDocHashMap(wsId);
+  const serialized = JSON.stringify(coreFields);
+  if (hashMap.get(path) === serialized) {
+    return;
+  }
+
+  try {
+    let existingCreatedAt = createdAtCache.get(path);
+    if (!existingCreatedAt) {
+      try {
+        const snap = await getDoc(vaultRef);
+        if (snap.exists() && snap.data()?.createdAt instanceof Timestamp) {
+          existingCreatedAt = snap.data()!.createdAt as Timestamp;
+          createdAtCache.set(path, existingCreatedAt);
+        }
+      } catch {
+        // ignore read error; may not exist yet
+      }
+    }
+
+    await setDoc(vaultRef, {
+      ...coreFields,
+      createdAt: existingCreatedAt ?? serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    hashMap.set(path, serialized);
+  } catch (err) {
+    console.warn('Firestore sealed vault sync warning:', err instanceof Error ? err.message : err);
   }
 }

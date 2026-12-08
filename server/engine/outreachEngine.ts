@@ -929,6 +929,33 @@ export function restoreWorkspaceStateFromBackup(
   return { restored: true, state: rt.state };
 }
 
+export function refreshWorkspaceAccountsAfterVaultRestoreServer(workspaceId: string): WorkspaceStateData {
+  const rt = getOrLoadRuntime(workspaceId);
+  let changed = false;
+  const nextAccounts = rt.state.accounts.map((acc) => {
+    const hasCreds = hasSmtpCredentials(workspaceId, acc.id, acc.email);
+    if (hasCreds && acc.health === 'needs_reauth') {
+      changed = true;
+      return {
+        ...acc,
+        health: 'healthy' as const,
+        lastError: undefined,
+      };
+    }
+    return acc;
+  });
+
+  if (changed) {
+    rt.state = {
+      ...rt.state,
+      accounts: nextAccounts,
+    };
+    persistRuntime(rt);
+    broadcastState(rt);
+  }
+  return rt.state;
+}
+
 export function getWorkspaceMemoryPrompt(workspaceId: string): string {
   const rt = getOrLoadRuntime(workspaceId);
   return formatWorkspaceMemoryContext(rt.state.aiMemories);

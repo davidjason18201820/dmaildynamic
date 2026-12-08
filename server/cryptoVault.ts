@@ -68,6 +68,10 @@ const SESSION_SIGNING_KEY: Buffer = crypto.scryptSync(
   32,
 );
 
+export function hasStaticEnvEncryptionKey(): boolean {
+  return Boolean(RAW_ENCRYPTION_SECRET);
+}
+
 export function isPersistentEncryptionConfigured(): boolean {
   return Boolean(RAW_ENCRYPTION_SECRET || PERSISTENT_MASTER_SECRET);
 }

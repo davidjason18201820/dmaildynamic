@@ -216,6 +216,29 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidWorkspaceSealedVault(data) {
+      return data is map
+        && data.keys().hasAll([
+          'workspaceId', 'updatedByUid', 'v', 'alg', 'iv', 'tag', 'data', 'accountCount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'workspaceId', 'updatedByUid', 'v', 'alg', 'iv', 'tag', 'data', 'accountCount',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.workspaceId)
+        && isValidId(data.updatedByUid)
+        && data.updatedByUid == request.auth.uid
+        && data.v is int && data.v == 1
+        && data.alg is string && data.alg == 'aes-256-gcm'
+        && isStr(data.iv, 1, 128)
+        && isStr(data.tag, 1, 128)
+        && isStr(data.data, 1, 200000)
+        && data.accountCount is int && data.accountCount >= 0 && data.accountCount <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     function isValidWorkspaceSenderAccount(data) {
       return data is map
         && data.keys().hasAll([
@@ -1028,6 +1051,40 @@ service cloud.firestore {
           && isValidId(workspaceId)
           && isValidId(logId)
           && isWorkspaceMember(workspaceId);
+      }
+
+      match /vault/{docId} {
+        allow get: if isValidId(workspaceId)
+          && isValidId(docId)
+          && docId == 'default'
+          && isWorkspaceAdminOrOwner(workspaceId);
+        allow list: if false;
+        allow create: if isVerifiedEmail()
+          && isValidId(workspaceId)
+          && isValidId(docId)
+          && docId == 'default'
+          && isValidWorkspaceSealedVault(incoming())
+          && incoming().workspaceId == workspaceId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isWorkspaceAdminOrOwner(workspaceId);
+        allow update: if isVerifiedEmail()
+          && isValidId(workspaceId)
+          && isValidId(docId)
+          && docId == 'default'
+          && isValidWorkspaceSealedVault(incoming())
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'updatedByUid', 'v', 'alg', 'iv', 'tag', 'data', 'accountCount', 'updatedAt'
+          ])
+          && isWorkspaceAdminOrOwner(workspaceId);
+        allow delete: if isVerifiedEmail()
+          && isValidId(workspaceId)
+          && isValidId(docId)
+          && docId == 'default'
+          && isWorkspaceAdminOrOwner(workspaceId);
       }
     }
   }

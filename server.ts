@@ -26,9 +26,11 @@ import {
 } from './server/leadTools.ts';
 import {
   deleteSmtpCredentials,
+  exportWorkspaceSmtpVault,
   fetchInboxMessagesViaImap,
   getActiveSmtpAccountEmails,
   getActiveSmtpAccountIds,
+  restoreWorkspaceSmtpVault,
   saveGmailOAuthAccount,
   sendViaSmtpAccount,
   SmtpServiceError,
@@ -84,6 +86,7 @@ import {
   launchCampaignServer,
   pauseCampaignServer,
   queueCustomEmailsServer,
+  refreshWorkspaceAccountsAfterVaultRestoreServer,
   renameWorkspaceChatSessionServer,
   restoreWorkspaceStateFromBackup,
   resumeCampaignServer,
@@ -115,6 +118,7 @@ import {
 import {
   consumeOAuthExchangeCode,
   createOAuthExchangeCode,
+  hasStaticEnvEncryptionKey,
   isPersistentEncryptionConfigured,
   isPersistentSessionConfigured,
   signOAuthStatePayload,
@@ -953,6 +957,7 @@ app.put('/api/user/keys', async (req: AuthedRequest, res: Response) => {
 
 app.get('/api/health', async (req: AuthedRequest, res: Response) => {
   const encryptionConfigured = isPersistentEncryptionConfigured();
+  const persistentEnvEncryption = hasStaticEnvEncryptionKey();
   const googleOAuthConfigured = isGoogleOAuthConfigured();
   const sessionSecretConfigured = isPersistentSessionConfigured();
   if (!req.dmailUser || !req.dmailWorkspace) {
@@ -960,6 +965,7 @@ app.get('/api/health', async (req: AuthedRequest, res: Response) => {
       ok: true,
       smtpReady: true,
       encryptionConfigured,
+      persistentEnvEncryption,
       googleOAuthConfigured,
       sessionSecretConfigured,
       authenticated: false,
@@ -989,6 +995,7 @@ app.get('/api/health', async (req: AuthedRequest, res: Response) => {
     ...statuses,
     smtpReady: true,
     encryptionConfigured,
+    persistentEnvEncryption,
     googleOAuthConfigured,
     sessionSecretConfigured,
     authenticated: true,
@@ -1187,6 +1194,52 @@ app.put('/api/workspace', (req: AuthedRequest, res: Response) => {
     res.json({ ok: true, data: updated });
   } catch (err: unknown) {
     res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to persist workspace.' });
+  }
+});
+
+app.get('/api/workspace/vault-backup', (req: AuthedRequest, res: Response) => {
+  if (req.dmailRole !== 'owner' && req.dmailRole !== 'admin') {
+    res.status(403).json({ error: 'Only workspace owners or admins can back up the sealed sender vault.' });
+    return;
+  }
+  try {
+    const exported = exportWorkspaceSmtpVault(req.dmailWorkspace!.id);
+    res.json({
+      ok: true,
+      sealedVault: exported.sealedVault,
+      count: exported.count,
+      persistentEnvEncryption: hasStaticEnvEncryptionKey(),
+    });
+  } catch (err: unknown) {
+    res.status(err instanceof SmtpServiceError ? err.status : 500).json({
+      error: err instanceof Error ? err.message : 'Failed to export sealed sender vault.',
+    });
+  }
+});
+
+app.post('/api/workspace/vault-restore', (req: AuthedRequest, res: Response) => {
+  if (req.dmailRole !== 'owner' && req.dmailRole !== 'admin') {
+    res.status(403).json({ error: 'Only workspace owners or admins can restore the sealed sender vault.' });
+    return;
+  }
+  try {
+    const sealedVault = req.body?.sealedVault;
+    if (!sealedVault || typeof sealedVault !== 'object') {
+      res.status(400).json({ error: 'Valid sealedVault envelope is required.' });
+      return;
+    }
+    const result = restoreWorkspaceSmtpVault(req.dmailWorkspace!.id, sealedVault);
+    const data = refreshWorkspaceAccountsAfterVaultRestoreServer(req.dmailWorkspace!.id);
+    res.json({
+      ok: true,
+      restoredCount: result.restoredCount,
+      emails: result.emails,
+      data,
+    });
+  } catch (err: unknown) {
+    res.status(err instanceof SmtpServiceError ? err.status : 400).json({
+      error: err instanceof Error ? err.message : 'Failed to restore sealed sender vault.',
+    });
   }
 });
 

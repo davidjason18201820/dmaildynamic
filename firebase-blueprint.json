@@ -667,6 +667,35 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "WorkspaceSealedVault": {
+      "title": "WorkspaceSealedVault",
+      "description": "Server-encrypted AES-256-GCM envelope storing sealed sender OAuth/SMTP credentials (unreadable by browser or database).",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "v": { "type": "integer" },
+        "alg": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "iv": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "tag": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "data": { "type": "string", "minLength": 1, "maxLength": 200000 },
+        "accountCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId",
+        "updatedByUid",
+        "v",
+        "alg",
+        "iv",
+        "tag",
+        "data",
+        "accountCount",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -737,6 +766,10 @@
     "/workspaces/{workspaceId}/sentLogs/{logId}": {
       "schema": { "$ref": "#/entities/WorkspaceSentLog" },
       "description": "Recent outbound email send logs."
+    },
+    "/workspaces/{workspaceId}/vault/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSealedVault" },
+      "description": "Opaque server-encrypted AES-256-GCM sender vault envelope for surviving ephemeral container restarts."
     }
   }
 }

@@ -519,13 +519,13 @@ export const SettingsView: React.FC = () => {
         </div>
       </div>
 
-      {aiHealth && !aiHealth.encryptionConfigured && (
+      {aiHealth && (!aiHealth.encryptionConfigured || aiHealth.persistentEnvEncryption === false) && (
         <div className="rounded-[10px] bg-[#17191d] border border-[#f2b33d]/40 px-4 py-3 flex items-start gap-3 text-xs">
           <ShieldAlert className="w-4 h-4 text-[#f2b33d] shrink-0 mt-0.5" />
           <div className="space-y-0.5 min-w-0">
-            <p className="font-medium text-[#e8e9eb]">Persistent vault key recommended</p>
+            <p className="font-medium text-[#e8e9eb]">Set a permanent encryption key for cloud restarts</p>
             <p className="text-[#8a8f98]">
-              Set <span className="mono text-[#e8e9eb]">DMAIL_ENCRYPTION_KEY</span> in environment Secrets so encrypted API keys and SMTP mailbox vaults survive server restarts cleanly.
+              Set <span className="mono text-[#e8e9eb]">DMAIL_ENCRYPTION_KEY</span> (32+ chars) in your host Environment Secrets (such as Render) so Gmail OAuth and SMTP sender backups unlock automatically across container wipes and redeploys.
             </p>
           </div>
         </div>

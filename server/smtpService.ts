@@ -4,7 +4,7 @@ import net from 'node:net';
 import nodemailer from 'nodemailer';
 import { ImapFlow } from 'imapflow';
 import { simpleParser } from 'mailparser';
-import { decryptVaultJson, encryptVaultJson } from './cryptoVault.ts';
+import { decryptVaultJson, encryptVaultJson, type EncryptedEnvelope } from './cryptoVault.ts';
 import {
   buildRfc2822MimeMessage,
   fetchGmailInboxAndSentOverHttps,
@@ -217,6 +217,106 @@ export function deleteSmtpCredentials(workspaceId: string, accountId: string): b
     persistWorkspaceSmtpMap(workspaceId, map);
   }
   return deleted;
+}
+
+interface SealedWorkspaceVaultPayload {
+  v: 1;
+  workspaceId: string;
+  exportedAt: string;
+  accounts: SmtpAccountSecret[];
+}
+
+export function exportWorkspaceSmtpVault(workspaceId: string): {
+  sealedVault: EncryptedEnvelope | null;
+  count: number;
+} {
+  if (!workspaceId || !isValidSafeId(workspaceId)) {
+    throw new SmtpServiceError('Invalid workspace identifier.', 400);
+  }
+  const map = loadWorkspaceSmtpMap(workspaceId);
+  if (map.size === 0) {
+    return { sealedVault: null, count: 0 };
+  }
+  const payload: SealedWorkspaceVaultPayload = {
+    v: 1,
+    workspaceId,
+    exportedAt: new Date().toISOString(),
+    accounts: Array.from(map.values()),
+  };
+  return {
+    sealedVault: encryptVaultJson(payload),
+    count: map.size,
+  };
+}
+
+export function restoreWorkspaceSmtpVault(
+  workspaceId: string,
+  sealedVault: unknown,
+): {
+  restoredCount: number;
+  emails: string[];
+} {
+  if (!workspaceId || !isValidSafeId(workspaceId)) {
+    throw new SmtpServiceError('Invalid workspace identifier.', 400);
+  }
+  const decrypted = decryptVaultJson<SealedWorkspaceVaultPayload>(sealedVault);
+  if (!decrypted) {
+    throw new SmtpServiceError(
+      'Sealed mailbox vault could not be decrypted. Set matching DMAIL_ENCRYPTION_KEY in Environment Secrets.',
+      400,
+    );
+  }
+  if (
+    decrypted.v !== 1 ||
+    decrypted.workspaceId !== workspaceId ||
+    !Array.isArray(decrypted.accounts)
+  ) {
+    throw new SmtpServiceError('Sealed mailbox vault workspace verification failed.', 403);
+  }
+
+  const map = loadWorkspaceSmtpMap(workspaceId);
+  let restoredCount = 0;
+  const emails: string[] = [];
+
+  for (const item of decrypted.accounts.slice(0, 100)) {
+    if (!item || typeof item !== 'object') continue;
+    const accId = typeof item.accountId === 'string' ? item.accountId.trim() : '';
+    const email = typeof item.email === 'string' ? item.email.trim().toLowerCase() : '';
+    if (!accId || !email) continue;
+
+    const provider = item.provider;
+    const hasValidCreds =
+      provider === 'gmail_oauth'
+        ? Boolean(item.oauthRefreshToken || item.oauthAccessToken)
+        : (provider === 'gmail_app_password' || provider === 'custom_smtp') && Boolean(item.password);
+    if (!hasValidCreds) continue;
+
+    const existing = map.get(accId);
+    const alreadyHasCreds =
+      existing &&
+      (existing.provider === 'gmail_oauth'
+        ? Boolean(existing.oauthRefreshToken)
+        : Boolean(existing.password));
+    if (alreadyHasCreds) {
+      emails.push(existing.email);
+      continue;
+    }
+
+    map.set(accId, {
+      ...item,
+      accountId: accId,
+      workspaceId,
+      email,
+    });
+    restoredCount++;
+    emails.push(email);
+  }
+
+  if (restoredCount > 0) {
+    persistWorkspaceSmtpMap(workspaceId, map);
+  }
+
+  return { restoredCount, emails };
 }
 
 const inFlightTokenRefreshes = new Map<string, Promise<string>>();

@@ -24,6 +24,7 @@ export interface HealthStatus {
   ok: boolean;
   authenticated?: boolean;
   encryptionConfigured?: boolean;
+  persistentEnvEncryption?: boolean;
   googleOAuthConfigured?: boolean;
   sessionSecretConfigured?: boolean;
   geminiConfigured?: boolean;
@@ -358,6 +359,37 @@ export async function restoreWorkspaceFromBackupApi(params: {
   state: WorkspaceStateData;
 }> {
   return postJson('/api/workspaces/restore', params);
+}
+
+export interface SealedVaultEnvelope {
+  v: number;
+  alg: string;
+  iv: string;
+  tag: string;
+  data: string;
+}
+
+export async function fetchWorkspaceVaultBackupApi(): Promise<{
+  ok: boolean;
+  sealedVault: SealedVaultEnvelope | null;
+  count: number;
+  persistentEnvEncryption?: boolean;
+}> {
+  const res = await authFetch('/api/workspace/vault-backup');
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.error || 'Failed to export sealed sender vault');
+  return data;
+}
+
+export async function restoreWorkspaceVaultApi(
+  sealedVault: SealedVaultEnvelope,
+): Promise<{
+  ok: boolean;
+  restoredCount: number;
+  emails: string[];
+  data: WorkspaceStateData;
+}> {
+  return postJson('/api/workspace/vault-restore', { sealedVault });
 }
 
 export async function launchCampaignServerApi(
